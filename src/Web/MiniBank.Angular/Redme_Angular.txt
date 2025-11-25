@@ -1,0 +1,57 @@
+Angular
+-------ng 
+npm install -g @angular/cli			=> environnement npm
+ng new MiniBank.Angular --routing --style=scss	=> nouveau projet 
+npm install jwt-decode				=> Appel API securisé JWT 
+	Gestion Reactive	 
+			=> RxJS : 	C’est une bibliothèque basé sur Observables ( donnée change dans le tps )
+					pour travailler avec :
+						les flux de données (streams)
+						les évènements
+						les appels HTTP
+						les WebSockets 
+
+			 => Angular Signals : remplace tout les observable, rxjs 
+					      ex : import { signal } from '@angular/core';
+					         users = signal<User[]>([]);
+	
+src/
+  app/
+    core/		=> Le cœur de l’application
+
+      interceptors/	=> Les intercepteurs HTTP, qui modifient toutes les requêtes ou réponses.
+				ajouter un token JWT automatiquement
+				gérer les erreurs globales (401, 500…)
+				logs réseau
+				mettre en cache certaines requêtes
+     
+ services/		=> les services globaux
+      models/		=> Les interfaces et types TypeScript
+				ex :account.model.ts, customer.model.ts , transaction.model.ts
+
+      guards/		=> Les guards de routage qui protègent l’accès à certaines pages.
+				auth.guard.ts : bloque l’accès si l’utilisateur n’est pas connecté
+				admin.guard.ts : bloque si le rôle n’est pas admin
+
+      config/		=> Contient la configuration globale de l’application Angular.( app.config.ts )
+
+    shared/		=> Tout ce qui est réutilisable dans plusieurs features/pages.
+
+      components/	=> Composants UI réutilisables partout
+      directives/	=> Directives réutilisables à appliquer sur le HTML.
+				auto-focus.directive.ts / highlight.directive.ts / draggable.directive.ts
+
+      pipes/		=> Pipes réutilisables ( date-format.pipe.ts ) 
+
+    features/		=> une mini-application complète : pages, composants, services locaux
+      accounts/		=> Gestion des comptes
+      customers/	=> Gestion des clients
+      transactions/	=> Gestion des transactions
+      auth/		=> Feature d’authentification
+
+    app.routes.ts	=> Contient toutes les routes de l'application.
+    app.config.ts	=> Contient la configuration globale ( provideRouter , provideHttpClient , interceptors )
+				
+
+
+
